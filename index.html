@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scorpio Booking</title>
+
+<style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  background: linear-gradient(to right, #000, #434343);
+  color: white;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.car-img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.price {
+  color: green;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+form input, form select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  background: black;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #333;
+}
+
+.whatsapp {
+  background: #25D366;
+  margin-top: 10px;
+}
+
+.summary {
+  margin-top: 15px;
+  padding: 10px;
+  background: #f1f1f1;
+  border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🚗 Black S11 Scorpio (Diesel)</header>
+
+<div class="container">
+
+<img src="./c074b4341c521a9476e7ac9eb7551f8b.jpg" class="car-img">
+
+<h2>Mahindra Scorpio S11</h2>
+<p>✔ Diesel | ✔ 7 Seater | ✔ AC</p>
+<p class="price">₹3000 / Day (Diesel Included)</p>
+
+<h3>📅 Book Now</h3>
+
+<form onsubmit="return bookCar()">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<label>Start Date</label>
+<input type="date" id="start" required>
+
+<label>End Date</label>
+<input type="date" id="end" required>
+
+<select id="pickup">
+<option>Home Pickup</option>
+<option>Self Pickup</option>
+</select>
+
+<button type="submit">Confirm Booking</button>
+</form>
+
+<div class="summary" id="summary"></div>
+
+<button class="whatsapp" onclick="sendWhatsApp()">📲 Book on WhatsApp</button>
+
+</div>
+
+<script>
+let bookingData = "";
+
+function bookCar() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let start = new Date(document.getElementById("start").value);
+  let end = new Date(document.getElementById("end").value);
+  let pickup = document.getElementById("pickup").value;
+
+  let days = (end - start) / (1000 * 60 * 60 * 24);
+
+  if (days <= 0) {
+    alert("Select valid dates");
+    return false;
+  }
+
+  let total = days * 3000;
+
+  bookingData = `Name: ${name}%0APhone: ${phone}%0ADays: ${days}%0APickup: ${pickup}%0ATotal: ₹${total}`;
+
+  document.getElementById("summary").innerHTML = `
+    <h4>✅ Booking Summary</h4>
+    <p>Name: ${name}</p>
+    <p>Days: ${days}</p>
+    <p>Total: ₹${total}</p>
+  `;
+
+  return false;
+}
+
+function sendWhatsApp() {
+  if (bookingData === "") {
+    alert("Please fill booking details first!");
+    return;
+  }
+
+  window.open(`https://wa.me/919631414136?text=${bookingData}`, "_blank");
+}
+</script>
+
+</body>
+</html>
